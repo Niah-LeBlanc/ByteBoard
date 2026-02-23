@@ -22,14 +22,6 @@ Byte-Board is a modern, anonymous discussion platform inspired by classic imageb
 - Session-based state management
 - Role-based authentication (Admin / Moderator / User)
 
-## 🔗 Relationships
-
-- One-to-Many: Board → Threads
-- One-to-Many: Thread → Posts
-- One-to-One: Post → File
-- Many-to-Many: Users ↔ Threads
-- Many-to-Many: Posts ↔ Tags
-
 ## ☁ Hosting
 
 Deployed on Microsoft Azure with SQL Database and file storage.
