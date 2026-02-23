@@ -1,0 +1,38 @@
+@model IEnumerable<ByteBoard.Models.Board>
+
+@*
+    Reusable Board Navigation Partial
+    Usage: @await Html.PartialAsync("_BoardNavigation", Model)
+          @await Html.PartialAsync("_BoardNavigation", ViewBag.AllBoards as IEnumerable<ByteBoard.Models.Board>)
+*@
+
+<nav class="mb-8">
+    <h2 class="mb-4 font-mono text-lg text-[var(--accent)]">> Boards</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="flex flex-wrap gap-3">
+            @foreach (var board in Model)
+            {
+                <a asp-controller="Boards"
+                   asp-action="Board"
+                   asp-route-id="@board.BoardId"
+                   asp-route-slug="@board.Slug"
+                   class="border border-zinc-800 bg-zinc-900 px-4 py-2 font-mono text-sm transition-colors hover:border-[var(--accent)] hover:bg-zinc-800"
+                   title="@board.BoardDescription">
+                    <span class="text-[var(--accent)]">/@board.Slug/</span>
+                    @if (board.Threads.Any())
+                    {
+                        <span class="ml-2 text-xs text-[var(--secondary-text)]">(@board.Threads.Count)</span>
+                    }
+                </a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="border border-zinc-800 bg-zinc-900 p-8 text-center">
+            <p class="font-mono text-sm text-[var(--secondary-text)]">No boards available yet.</p>
+        </div>
+    }
+</nav>

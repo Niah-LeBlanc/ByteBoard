@@ -1,0 +1,117 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|c:\\users\\ranken\\desktop\\csharp\\awd-1115--niahleblanc-coursework\\finalproject\\byteboard\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|solutionrelative:data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|c:\\users\\ranken\\desktop\\csharp\\awd-1115--niahleblanc-coursework\\finalproject\\byteboard\\areas\\admin\\controllers\\adminboardscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|solutionrelative:areas\\admin\\controllers\\adminboardscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|c:\\users\\ranken\\desktop\\csharp\\awd-1115--niahleblanc-coursework\\finalproject\\byteboard\\models\\postfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|solutionrelative:models\\postfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|c:\\users\\ranken\\desktop\\csharp\\awd-1115--niahleblanc-coursework\\finalproject\\byteboard\\controllers\\boardscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|solutionrelative:controllers\\boardscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|c:\\users\\ranken\\desktop\\csharp\\awd-1115--niahleblanc-coursework\\finalproject\\byteboard\\areas\\admin\\views\\adminboards\\createedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|solutionrelative:areas\\admin\\views\\adminboards\\createedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|c:\\users\\ranken\\desktop\\csharp\\awd-1115--niahleblanc-coursework\\finalproject\\byteboard\\migrations\\20260219213344_updatedmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8333B1A-9908-5F8B-5DAF-31AF07941EA5}|ByteBoard.csproj|solutionrelative:migrations\\20260219213344_updatedmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SeedData.cs",
+              "DocumentMoniker": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Data\\SeedData.cs",
+              "RelativeDocumentMoniker": "Data\\SeedData.cs",
+              "ToolTip": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Data\\SeedData.cs",
+              "RelativeToolTip": "Data\\SeedData.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwCcAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T21:45:19.762Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "20260219213344_updatedModels.cs",
+              "DocumentMoniker": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Migrations\\20260219213344_updatedModels.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260219213344_updatedModels.cs",
+              "ToolTip": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Migrations\\20260219213344_updatedModels.cs",
+              "RelativeToolTip": "Migrations\\20260219213344_updatedModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T21:33:45.094Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PostFile.cs",
+              "DocumentMoniker": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Models\\PostFile.cs",
+              "RelativeDocumentMoniker": "Models\\PostFile.cs",
+              "ToolTip": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Models\\PostFile.cs",
+              "RelativeToolTip": "Models\\PostFile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T21:32:39.662Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AdminBoardsController.cs",
+              "DocumentMoniker": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Areas\\Admin\\Controllers\\AdminBoardsController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\AdminBoardsController.cs",
+              "ToolTip": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Areas\\Admin\\Controllers\\AdminBoardsController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\AdminBoardsController.cs",
+              "ViewState": "AgIAABgBAAAAAAAAAAAYwCcBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T21:16:43.027Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CreateEdit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Areas\\Admin\\Views\\AdminBoards\\CreateEdit.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\AdminBoards\\CreateEdit.cshtml",
+              "ToolTip": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Areas\\Admin\\Views\\AdminBoards\\CreateEdit.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\AdminBoards\\CreateEdit.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-19T21:16:21.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BoardsController.cs",
+              "DocumentMoniker": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Controllers\\BoardsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BoardsController.cs",
+              "ToolTip": "C:\\Users\\Ranken\\Desktop\\CSharp\\AWD-1115--NiahLeBlanc-coursework\\FinalProject\\ByteBoard\\Controllers\\BoardsController.cs",
+              "RelativeToolTip": "Controllers\\BoardsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T21:15:40.871Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

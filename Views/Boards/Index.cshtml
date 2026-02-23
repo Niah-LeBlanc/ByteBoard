@@ -1,0 +1,55 @@
+@model IEnumerable<ByteBoard.Models.Board>
+@{
+    ViewData["Title"] = "ByteBoard - Home";
+}
+
+<div class="min-h-screen bg-[var(--bg-main)] p-6 text-[var(--text-main)]">
+    <div class="mx-auto max-w-6xl">
+
+        @* Flash Messages *@
+        @await Html.PartialAsync("_FlashMessages")
+
+        @* Header *@
+        <header class="mb-8 border-b border-[var(--accent)] pb-4">
+            <h1 class="mb-2 font-mono text-4xl font-bold text-[var(--accent)]">
+                /ByteBoard/<span class="caret">_</span>
+            </h1>
+            <p class="text-sm text-[var(--secondary-text)]">Select a board to browse threads</p>
+        </header>
+
+        @* Board Navigation *@
+        @await Html.PartialAsync("_BoardNavigation", Model)
+
+        @* Recent Updates *@
+        <section class="mb-8 border border-zinc-800 bg-zinc-900 p-6">
+            <h2 class="mb-4 font-mono text-lg text-[var(--accent)]">> Recent Updates</h2>
+            <article class="border-l-2 border-[var(--accent)] pl-4">
+                <time class="text-xs text-[var(--secondary-text)]" datetime="2025-02-15">2025-02-15</time>
+                <h3 class="mt-1 font-mono text-sm font-semibold">Welcome to ByteBoard</h3>
+                <p class="mt-2 text-sm text-[var(--secondary-text)]">
+                    ByteBoard is now live! Browse the boards above to start exploring threads.
+                </p>
+            </article>
+        </section>
+
+        @* Admin Controls *@
+        @if (User.IsInRole("Admin") || User.IsInRole("Moderator"))
+        {
+            <div class="mb-6">
+                <a asp-area="Admin"
+                   asp-controller="AdminBoards"
+                   asp-action="Create"
+                   class="inline-block border border-[var(--accent)] bg-[var(--accent)]/10 px-4 py-2 font-mono text-sm text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-black">
+                    [+] Create New Board
+                </a>
+            </div>
+        }
+
+        @* Footer *@
+        <footer class="mt-12 border-t border-zinc-800 pt-6 text-center font-mono text-xs text-[var(--secondary-text)]">
+            <p>ByteBoard is a simple imageboard-style forum</p>
+            <p class="mt-1">All times are UTC</p>
+        </footer>
+
+    </div>
+</div>

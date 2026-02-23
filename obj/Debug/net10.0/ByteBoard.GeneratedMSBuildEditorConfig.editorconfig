@@ -1,0 +1,147 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.RootNamespace = ByteBoard
+build_property.RootNamespace = ByteBoard
+build_property.ProjectDir = C:\Users\Ranken\Desktop\CSharp\AWD-1115--NiahLeBlanc-coursework\FinalProject\ByteBoard\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Ranken\Desktop\CSharp\AWD-1115--NiahLeBlanc-coursework\FinalProject\ByteBoard
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Admin/Views/AdminBoards/CreateEdit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQWRtaW5Cb2FyZHNcQ3JlYXRlRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Admin/Views/AdminBoards/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQWRtaW5Cb2FyZHNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Admin/Views/AdminThreads/ThreadDelete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQWRtaW5UaHJlYWRzXFRocmVhZERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Admin/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Admin/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Identity/Pages/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Identity/Pages/Account/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Identity/Pages/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Identity/Pages/Account/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxfVmlld0ltcG9ydHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Identity/Pages/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZhbGlkYXRpb25TY3JpcHRzUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Identity/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Areas/Identity/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Boards/Board.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9hcmRzXEJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Boards/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9hcmRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Landing/About.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFuZGluZ1xBYm91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Landing/Contact.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFuZGluZ1xDb250YWN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Landing/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFuZGluZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Landing/Rules.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFuZGluZ1xSdWxlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Posts/CreateEdit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9zdHNcQ3JlYXRlRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Posts/PostDelete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9zdHNcUG9zdERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Shared/_BoardNavigation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Cb2FyZE5hdmlnYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Shared/_FlashMessages.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9GbGFzaE1lc3NhZ2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Shared/_LoginPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Threads/CreateEdit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGhyZWFkc1xDcmVhdGVFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/Threads/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGhyZWFkc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ranken/Desktop/CSharp/AWD-1115--NiahLeBlanc-coursework/FinalProject/ByteBoard/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

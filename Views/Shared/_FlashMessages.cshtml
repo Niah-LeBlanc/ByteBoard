@@ -1,0 +1,15 @@
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="mb-6 border border-green-500 bg-green-500/10 p-4">
+        <p class="font-mono text-sm text-green-400">✓ @TempData["SuccessMessage"]</p>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="mb-6 border border-red-500 bg-red-500/10 p-4">
+        <p class="font-mono text-sm text-red-400">✗ @TempData["ErrorMessage"]</p>
+    </div>
+}

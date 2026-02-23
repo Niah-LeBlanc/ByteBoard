@@ -1,0 +1,136 @@
+@model ByteBoard.Models.Board
+@{
+    var isEdit = Model.BoardId != 0;
+    ViewData["Title"] = isEdit ? $"Edit Board - {Model.BoardName}" : "Create New Board";
+}
+
+<div class="min-h-screen bg-[var(--bg-main)] p-6 text-[var(--text-main)]">
+    <div class="mx-auto max-w-4xl">
+
+        @* Header *@
+        <header class="mb-8 border-b border-[var(--accent)] pb-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="mb-2 font-mono text-3xl font-bold text-[var(--accent)]">
+                        @(isEdit ? $"[Edit] /{Model.Slug}/" : "[+] Create Board")
+                    </h1>
+                    <p class="text-sm text-[var(--secondary-text)]">
+                        @(isEdit ? "Update board information" : "Create a new discussion board")
+                    </p>
+                </div>
+                <a asp-controller="Boards"
+                   asp-action="Index"
+                   asp-area=""
+                   class="border border-zinc-700 bg-zinc-800 px-4 py-2 font-mono text-xs text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-300">
+                    [← Back to Boards]
+                </a>
+            </div>
+        </header>
+
+        @* Validation Summary *@
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="mb-6 border border-red-500 bg-red-500/10 p-4">
+                <h3 class="mb-2 font-mono text-sm font-semibold text-red-400">⚠️ Please fix the following errors:</h3>
+                <div asp-validation-summary="ModelOnly" class="text-sm text-red-400"></div>
+            </div>
+        }
+
+        @* Form *@
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+            @if (isEdit)
+            {
+                <input type="hidden" asp-for="BoardId" />
+                <input type="hidden" asp-for="CreatedAt" />
+            }
+
+            @* Board Name *@
+            <div class="mb-6 border border-zinc-800 bg-zinc-900 p-6">
+                <label asp-for="BoardName" class="mb-2 block font-mono text-sm font-semibold text-[var(--accent)]">
+                    Board Name <span class="text-red-500">*</span>
+                </label>
+                <input asp-for="BoardName"
+                       class="w-full border border-zinc-700 bg-zinc-800 px-4 py-3 font-mono text-white transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
+                       placeholder="e.g., Technology, Gaming, Art"
+                       maxlength="100"
+                       autofocus />
+                <span asp-validation-for="BoardName" class="mt-1 block text-xs text-red-400"></span>
+                <p class="mt-2 text-xs text-[var(--secondary-text)]">
+                    💡 The board slug is auto-generated from the board name.
+                    @if (isEdit)
+                    {
+                        <span class="text-[var(--accent)]">Current slug: <strong>/@Model.Slug/</strong></span>
+                    }
+                </p>
+            </div>
+
+            @* Board Description *@
+            <div class="mb-6 border border-zinc-800 bg-zinc-900 p-6">
+                <label asp-for="BoardDescription" class="mb-2 block font-mono text-sm font-semibold text-[var(--accent)]">
+                    Board Description <span class="text-red-500">*</span>
+                </label>
+                <textarea asp-for="BoardDescription"
+                          rows="5"
+                          class="w-full border border-zinc-700 bg-zinc-800 px-4 py-3 font-mono text-white transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
+                          placeholder="Describe what this board is about..."
+                          maxlength="500"></textarea>
+                <span asp-validation-for="BoardDescription" class="mt-1 block text-xs text-red-400"></span>
+                <div class="mt-2 flex items-center justify-between text-xs text-[var(--secondary-text)]">
+                    <span>📝 Minimum 10 characters, maximum 500 characters</span>
+                    <span id="charCount">@(Model.BoardDescription?.Length ?? 0) / 500</span>
+                </div>
+            </div>
+
+            @* Form Actions *@
+            <div class="flex gap-3">
+                <button type="submit"
+                        class="border border-[var(--accent)] bg-[var(--accent)]/10 px-6 py-3 font-mono text-sm font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-black">
+                    @(isEdit ? "[Save Changes]" : "[Create Board]")
+                </button>
+                <a asp-controller="Boards"
+                   asp-action="Index"
+                   asp-area=""
+                   class="border border-zinc-700 bg-zinc-800 px-6 py-3 font-mono text-sm text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-300">
+                    [Cancel]
+                </a>
+            </div>
+        </form>
+
+        @* Danger Zone - Edit only *@
+        @if (isEdit)
+        {
+            <div class="mt-12 border border-red-900 bg-red-950/20 p-6">
+                <h3 class="mb-2 font-mono text-sm font-semibold text-red-500">⚠️ Danger Zone</h3>
+                <p class="mb-4 text-xs text-[var(--secondary-text)]">
+                    Deleting this board will permanently remove all
+                    @Model.Threads.Count @(Model.Threads.Count == 1 ? "thread" : "threads")
+                    and their posts. This action cannot be undone.
+                </p>
+                <a asp-area="Admin"
+                   asp-controller="AdminBoards"
+                   asp-action="Delete"
+                   asp-route-id="@Model.BoardId"
+                   asp-route-slug="@Model.Slug"
+                   class="inline-block border border-red-500 bg-red-500/10 px-4 py-2 font-mono text-sm text-red-500 transition-colors hover:bg-red-500 hover:text-white">
+                    [Delete This Board]
+                </a>
+            </div>
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const textarea = document.querySelector('textarea[name="BoardDescription"]');
+        const charCount = document.getElementById('charCount');
+
+        if (textarea && charCount) {
+            textarea.addEventListener('input', function () {
+                charCount.textContent = `${this.value.length} / 500`;
+            });
+        }
+    </script>
+}

@@ -1,0 +1,30 @@
+﻿@import "tailwindcss";
+.caret {
+    /* Optional: customizes the caret color */
+    color: #FFFF;
+    /* Defines the animation: name, duration, timing function, repetition */
+    animation: blink 1s step-end infinite;
+    /* Ensures the caret itself is not selectable */
+    user-select: none;
+}
+
+/* Keyframe definition for the blinking animation */
+@keyframes blink {
+    0%, 100% {
+        opacity: 1; /* Visible */
+    }
+
+    50% {
+        opacity: 0; /* Invisible */
+    }
+}
+:root {
+    --bg-main: #09090b; /* Dark bg */
+    --text-main: #cccccc; /* Light gray text for readability */
+    --accent: #00ff00; /* terminal green for highlights/buttons */
+    --secondary-text: #aaaaaa; /* Dim gray for secondary info */
+    --warning: #ffcc00; /* Amber/yellow for alerts or emphasis */
+}
+h1 {
+    font-family: 'Fira Code', monospace;
+}

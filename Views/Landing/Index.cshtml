@@ -1,0 +1,64 @@
+﻿<div class="grid gap-16 p-10">
+    <!-- Hero Section -->
+    <section id="HeroSection" class="mx-auto flex w-full items-center justify-around rounded-lg bg-[var(--bg-main)] py-10 text-[var(--text-main)]">
+        <div class="w-1/2 space-y-3">
+            <h1 class="inline-flex items-center text-5xl font-semibold">
+                Where Devs talk code
+                <span class="caret ml-1 animate-[blink_1s_step-end_infinite] text-[var(--accent)]">|</span>
+            </h1>
+
+            <p class="text-4xl text-[var(--secondary-text)]">
+                Reimagining the coding forum with social-media-style, built for collaboration, learning, and community.
+            </p>
+        </div>
+        <!-- Full logo for large screens (lg+) -->
+        <img src="/Images/ByteBoardText.png" alt="ByteBoard logo" class="hidden h-auto max-w-md lg:block" />
+
+        <!-- Short logo for small to medium screens (sm → md) -->
+        <img src="/Images/ByteBoardShort.png" alt="ByteBoard logo" class="block h-auto max-w-md lg:hidden" />
+
+
+    </section>
+
+    <!-- CTA Section -->
+    <section class="space-y-2 text-center">
+        <a asp-controller="Boards" asp-action="Index"
+           class="inline-block rounded-lg bg-[var(--accent)] px-6 py-2 font-medium text-[var(--bg-main)] transition hover:brightness-110">
+            Start Exploring
+        </a>
+        <p class="text-sm text-[var(--secondary-text)]">
+            Five boards are live—see which languages you like
+        </p>
+    </section>
+
+    <!-- Features & Benefits -->
+    <section id="FeatsAndBenefits" class="mx-auto grid w-full max-w-6xl justify-around gap-10 md:grid-cols-2">
+        <!-- Features -->
+        <div id="Features" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[var(--accent)]">Features</h2>
+            <p class="text-[var(--secondary-text)]">
+                ByteBoard is a modern, anonymous discussion platform inspired by classic imageboards, designed for sharing files, code snippets, and ideas in a structured, forum-like environment.
+            </p>
+            <p class="text-[var(--secondary-text)]">
+                Users can upload files as expandable snippets, add descriptions, share concepts, discuss issues, and provide feedback—all in one place.
+            </p>
+            <p class="text-[var(--secondary-text)]">
+                Boards are organized by topics and programming languages, with threads covering General Discussion, Reverse Engineering, Troubleshooting, and more.
+            </p>
+        </div>
+
+        <!-- Benefits -->
+        <div id="Benefits" class="space-y-3">
+            <h2 class="text-lg font-semibold text-[var(--accent)]">Benefits</h2>
+            <p class="text-[var(--secondary-text)]">
+                Post anonymously without an account, or register to unlock extra features.
+            </p>
+            <p class="text-[var(--secondary-text)]">
+                Bookmark your favorite threads or boards for quick access.
+            </p>
+            <p class="text-[var(--secondary-text)]">
+                Opt in to email notifications for updates on followed threads or boards.
+            </p>
+        </div>
+    </section>
+</div>

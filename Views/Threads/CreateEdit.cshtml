@@ -1,0 +1,162 @@
+@model ByteBoard.Models.BoardThread
+@{
+    var isEdit = Model.ThreadId != 0;
+    ViewData["Title"] = isEdit ? $"Edit Thread - {Model.ThreadName}" : $"New Thread in {ViewBag.BoardName}";
+}
+
+<div class="min-h-screen bg-[var(--bg-main)] p-6 text-[var(--text-main)]">
+    <div class="mx-auto max-w-4xl">
+
+        @* Header *@
+        <header class="mb-8 border-b border-[var(--accent)] pb-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="mb-2 font-mono text-3xl font-bold text-[var(--accent)]">
+                        @(isEdit ? $"[Edit] {Model.ThreadName}" : "[+] New Thread")
+                    </h1>
+                    <p class="text-sm text-[var(--secondary-text)]">
+                        @if (isEdit)
+                        {
+                            <span>Update thread information</span>
+                        }
+                        else
+                        {
+                            <span>Posting in <span class="text-[var(--accent)]">/@ViewBag.BoardSlug/</span></span>
+                        }
+                    </p>
+                </div>
+                @if (isEdit)
+                {
+                    <a asp-controller="Threads"
+                       asp-action="Details"
+                       asp-area=""
+                       asp-route-id="@Model.ThreadId"
+                       asp-route-slug="@Model.Slug"
+                       class="border border-zinc-700 bg-zinc-800 px-4 py-2 font-mono text-xs text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-300">
+                        [← Back to Thread]
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Boards"
+                       asp-action="Board"
+                       asp-area=""
+                       asp-route-id="@Model.BoardId"
+                       asp-route-slug="@ViewBag.BoardSlug"
+                       class="border border-zinc-700 bg-zinc-800 px-4 py-2 font-mono text-xs text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-300">
+                        [← Back to Board]
+                    </a>
+                }
+            </div>
+        </header>
+
+        @* Validation Summary *@
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="mb-6 border border-red-500 bg-red-500/10 p-4">
+                <h3 class="mb-2 font-mono text-sm font-semibold text-red-400">⚠️ Please fix the following errors:</h3>
+                <div asp-validation-summary="ModelOnly" class="text-sm text-red-400"></div>
+            </div>
+        }
+
+        @* Form - routes to Threads/Create for users, AdminThreads/Edit for admins *@
+        <form asp-controller="@(isEdit ? "AdminThreads" : "Threads")"
+              asp-action="@(isEdit ? "Edit" : "Create")"
+              asp-area="@(isEdit ? "Admin" : "")"
+              method="post">
+            @if (isEdit)
+            {
+                <input type="hidden" asp-for="ThreadId" />
+                <input type="hidden" asp-for="CreatedAt" />
+            }
+            <input type="hidden" asp-for="BoardId" />
+
+            @* Thread Name *@
+            <div class="mb-6 border border-zinc-800 bg-zinc-900 p-6">
+                <label asp-for="ThreadName" class="mb-2 block font-mono text-sm font-semibold text-[var(--accent)]">
+                    Thread Name <span class="text-red-500">*</span>
+                </label>
+                <input asp-for="ThreadName"
+                       class="w-full border border-zinc-700 bg-zinc-800 px-4 py-3 font-mono text-white transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
+                       placeholder="e.g., Introduce Yourself, Weekly Discussion..."
+                       maxlength="100"
+                       autofocus />
+                <span asp-validation-for="ThreadName" class="mt-1 block text-xs text-red-400"></span>
+                @if (isEdit)
+                {
+                    <p class="mt-2 text-xs text-[var(--secondary-text)]">
+                        💡 Current slug: <span class="text-[var(--accent)]">@Model.Slug</span>
+                    </p>
+                }
+            </div>
+
+            @* Thread Description *@
+            <div class="mb-6 border border-zinc-800 bg-zinc-900 p-6">
+                <label asp-for="ThreadDescription" class="mb-2 block font-mono text-sm font-semibold text-[var(--accent)]">
+                    Thread Description <span class="text-red-500">*</span>
+                </label>
+                <textarea asp-for="ThreadDescription"
+                          rows="5"
+                          class="w-full border border-zinc-700 bg-zinc-800 px-4 py-3 font-mono text-white transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
+                          placeholder="Describe what this thread is about..."
+                          maxlength="500"></textarea>
+                <span asp-validation-for="ThreadDescription" class="mt-1 block text-xs text-red-400"></span>
+                <div class="mt-2 flex items-center justify-between text-xs text-[var(--secondary-text)]">
+                    <span>📝 Minimum 10 characters, maximum 500 characters</span>
+                    <span id="charCount">@(Model.ThreadDescription?.Length ?? 0) / 500</span>
+                </div>
+            </div>
+
+            @* Form Actions *@
+            <div class="flex gap-3">
+                <button type="submit"
+                        class="border border-[var(--accent)] bg-[var(--accent)]/10 px-6 py-3 font-mono text-sm font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-black">
+                    @(isEdit ? "[Save Changes]" : "[Create Thread]")
+                </button>
+                <a asp-controller="Boards"
+                   asp-action="Index"
+                   asp-area=""
+                   class="border border-zinc-700 bg-zinc-800 px-6 py-3 font-mono text-sm text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-300">
+                    [Cancel]
+                </a>
+            </div>
+        </form>
+
+        @* Danger Zone - Admin edit only *@
+        @if (isEdit && (User.IsInRole("Admin") || User.IsInRole("Moderator")))
+        {
+            <div class="mt-12 border border-red-900 bg-red-950/20 p-6">
+                <h3 class="mb-2 font-mono text-sm font-semibold text-red-500">⚠️ Danger Zone</h3>
+                <p class="mb-4 text-xs text-[var(--secondary-text)]">
+                    Deleting this thread will permanently remove all
+                    @Model.Posts.Count @(Model.Posts.Count == 1 ? "post" : "posts")
+                    within it. This action cannot be undone.
+                </p>
+                <a asp-area="Admin"
+                   asp-controller="AdminThreads"
+                   asp-action="Delete"
+                   asp-route-id="@Model.ThreadId"
+                   asp-route-slug="@Model.Slug"
+                   class="inline-block border border-red-500 bg-red-500/10 px-4 py-2 font-mono text-sm text-red-500 transition-colors hover:bg-red-500 hover:text-white">
+                    [Delete This Thread]
+                </a>
+            </div>
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const textarea = document.querySelector('textarea[name="ThreadDescription"]');
+        const charCount = document.getElementById('charCount');
+
+        if (textarea && charCount) {
+            textarea.addEventListener('input', function () {
+                charCount.textContent = `${this.value.length} / 500`;
+            });
+        }
+    </script>
+}

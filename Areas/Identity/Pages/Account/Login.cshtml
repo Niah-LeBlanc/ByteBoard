@@ -1,0 +1,109 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="flex min-h-screen items-start justify-center px-4 pt-16" style="background-color: var(--bg-main);">
+    <div class="flex w-full max-w-4xl flex-col gap-12 md:flex-row">
+
+        <!-- Local Login -->
+        <div class="flex-1">
+            <h1 class="nav-link-terminal mb-6 text-2xl" style="color: var(--accent);">@ViewData["Title"]</h1>
+            <form id="account" method="post" class="space-y-5">
+                <h2 class="text-base" style="color: var(--secondary-text); font-family: 'Fira Code', monospace;">> Local account login</h2>
+                <div class="border-t border-gray-700"></div>
+
+                <div asp-validation-summary="ModelOnly" class="text-sm text-red-400" role="alert"></div>
+
+                <!-- Email -->
+                <div class="flex flex-col">
+                    <label asp-for="Input.Email" class="mb-1 text-xs" style="color: var(--secondary-text); font-family: 'Fira Code', monospace;">Email</label>
+                    <input asp-for="Input.Email"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="name@example.com"
+                           class="w-full rounded px-3 py-2 text-sm transition-colors outline-none"
+                           style="background-color: #141414; border: 1px solid #333; color: var(--text-main); font-family: 'Fira Code', monospace;"
+                           onfocus="this.style.borderColor='var(--accent)'"
+                           onblur="this.style.borderColor='#333'" />
+                    <span asp-validation-for="Input.Email" class="mt-1 text-xs text-red-400"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="flex flex-col">
+                    <label asp-for="Input.Password" class="mb-1 text-xs" style="color: var(--secondary-text); font-family: 'Fira Code', monospace;">Password</label>
+                    <input asp-for="Input.Password"
+                           autocomplete="current-password"
+                           aria-required="true"
+                           placeholder="••••••••"
+                           class="w-full rounded px-3 py-2 text-sm transition-colors outline-none"
+                           style="background-color: #141414; border: 1px solid #333; color: var(--text-main); font-family: 'Fira Code', monospace;"
+                           onfocus="this.style.borderColor='var(--accent)'"
+                           onblur="this.style.borderColor='#333'" />
+                    <span asp-validation-for="Input.Password" class="mt-1 text-xs text-red-400"></span>
+                </div>
+
+                <!-- Remember Me -->
+                <label asp-for="Input.RememberMe" class="flex cursor-pointer items-center gap-2">
+                    <input asp-for="Input.RememberMe" type="checkbox" class="h-4 w-4 accent-green-400" />
+                    <span class="text-sm" style="color: var(--secondary-text); font-family: 'Fira Code', monospace;">@Html.DisplayNameFor(m => m.Input.RememberMe)</span>
+                </label>
+
+                <!-- Submit -->
+                <button id="login-submit" type="submit"
+                        class="w-full rounded py-2 font-mono text-sm font-semibold transition-colors"
+                        style="background-color: var(--accent); color: #09090b; font-family: 'Fira Code', monospace;"
+                        onmouseover="this.style.backgroundColor='#33ff33'"
+                        onmouseout="this.style.backgroundColor='var(--accent)'">
+                    Log in
+                </button>
+
+                <!-- Links -->
+                <div class="flex flex-col gap-2 pt-2">
+                    <a id="forgot-password" asp-page="./ForgotPassword" class="nav-link-terminal text-xs">Forgot your password?</a>
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="nav-link-terminal text-xs">Register as a new user</a>
+                    <a id="resend-confirmation" asp-page="./ResendEmailConfirmation" class="nav-link-terminal text-xs">Resend email confirmation</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- External Login -->
+        <div class="flex-1 border-l border-gray-700 pl-12">
+            <h2 class="mb-4 text-base" style="color: var(--secondary-text); font-family: 'Fira Code', monospace;">> External login</h2>
+            <div class="mb-5 border-t border-gray-700"></div>
+
+            @{
+                if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                {
+                    <p class="text-xs" style="color: var(--secondary-text); font-family: 'Fira Code', monospace;">
+                        No external providers configured.
+                        <a href="https://go.microsoft.com/fwlink/?LinkID=532715" class="nav-link-terminal underline">Learn more</a>
+                    </p>
+                }
+                else
+                {
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="flex flex-col gap-3">
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit"
+                                    name="provider"
+                                    value="@provider.Name"
+                                    title="Log in using your @provider.DisplayName account"
+                                    class="w-full rounded px-3 py-2 text-left font-mono text-sm transition-colors"
+                                    style="background-color: #141414; border: 1px solid #333; color: var(--text-main); font-family: 'Fira Code', monospace;"
+                                    onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'"
+                                    onmouseout="this.style.borderColor='#333'; this.style.color='var(--text-main)'">
+                                @provider.DisplayName
+                            </button>
+                        }
+                    </form>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

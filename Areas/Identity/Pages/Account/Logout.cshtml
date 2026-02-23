@@ -1,0 +1,38 @@
+﻿@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<div class="flex min-h-screen items-start justify-center px-4 pt-16" style="background-color: var(--bg-main);">
+    <div class="w-full max-w-md">
+        <h1 class="mb-6 text-2xl" style="color: var(--accent); font-family: 'Fira Code', monospace;">@ViewData["Title"]</h1>
+        <div class="mb-6 border-t border-gray-700"></div>
+
+        @{
+            if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <form asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      asp-route-returnUrl="@Url.Page("/", new { area = "" })"
+                      method="post"
+                      class="flex flex-col items-start gap-3">
+                    <p class="text-sm" style="color: var(--secondary-text); font-family: 'Fira Code', monospace;">> Are you sure you want to log out?</p>
+                    <button type="submit"
+                            class="rounded px-5 py-2 font-mono text-sm font-semibold transition-colors"
+                            style="background-color: var(--accent); color: #09090b; font-family: 'Fira Code', monospace;"
+                            onmouseover="this.style.backgroundColor='#33ff33'"
+                            onmouseout="this.style.backgroundColor='var(--accent)'">
+                        Logout
+                    </button>
+                </form>
+            }
+            else
+            {
+                <p class="text-sm" style="color: var(--secondary-text); font-family: 'Fira Code', monospace;">
+                    > You have successfully logged out.<span class="caret">_</span>
+                </p>
+            }
+        }
+    </div>
+</div>

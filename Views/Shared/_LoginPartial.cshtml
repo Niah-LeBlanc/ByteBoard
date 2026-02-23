@@ -1,0 +1,58 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ByteBoard.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<nav class="flex items-center gap-4">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <a id="manage"
+           class="font-mono text-sm transition-colors"
+           style="color: var(--secondary-text); font-family: 'Fira Code', monospace;"
+           onmouseover="this.style.color='var(--accent)'"
+           onmouseout="this.style.color='var(--secondary-text)'"
+           asp-area="Identity"
+           asp-page="/Account/Manage/Index"
+           title="Manage">
+            Hello @UserManager.GetUserName(User)!
+        </a>
+
+        <form id="logoutForm"
+              class="flex"
+              asp-area="Identity"
+              asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button id="logout"
+                    type="submit"
+                    class="font-mono text-sm transition-colors"
+                    style="color: var(--secondary-text); background: transparent; border: none; cursor: pointer; padding: 0; font-family: 'Fira Code', monospace;"
+                    onmouseover="this.style.color='var(--accent)'"
+                    onmouseout="this.style.color='var(--secondary-text)'">
+                Logout
+            </button>
+        </form>
+    }
+    else
+    {
+        <a class="font-mono text-sm transition-colors"
+           style="color: var(--secondary-text); font-family: 'Fira Code', monospace;"
+           onmouseover="this.style.color='var(--accent)'"
+           onmouseout="this.style.color='var(--secondary-text)'"
+           id="register"
+           asp-area="Identity"
+           asp-page="/Account/Register">
+            Register
+        </a>
+
+        <a class="font-mono text-sm transition-colors"
+           style="color-scheme: dark;"
+           style="color: var(--secondary-data); font-family: 'Fira Code', monospace;"
+           onmouseover="this.style.color='var(--accent)'"
+           onmouseout="this.style.color='var(--secondary-text)'"
+           id="login"
+           asp-area="Identity"
+           asp-page="/Account/Login">
+            Login
+        </a>
+    }
+</nav>

@@ -1,0 +1,245 @@
+@model ByteBoard.ViewModels.ThreadViewModel
+@{
+    ViewData["Title"] = $"/{Model.Thread.Board?.Slug}/ - {Model.Thread.ThreadName}";
+    int postNumber = 0;
+}
+
+<div class="min-h-screen bg-[var(--bg-main)] p-6 text-[var(--text-main)]">
+    <div class="mx-auto max-w-6xl">
+
+        @* Flash Messages *@
+        @await Html.PartialAsync("_FlashMessages")
+
+        @* Thread Header *@
+        <header class="mb-8 border-b border-[var(--accent)] pb-4">
+            <a asp-controller="Boards"
+               asp-action="Board"
+               asp-route-id="@Model.Thread.BoardId"
+               asp-route-slug="@Model.Thread.Board?.Slug"
+               class="mb-2 inline-block font-mono text-sm text-[var(--secondary-text)] transition-colors hover:text-[var(--accent)]">
+                ← Back to /@Model.Thread.Board?.Slug/
+            </a>
+            <h1 class="mb-2 font-mono text-4xl font-bold text-[var(--accent)]">
+                @Model.Thread.ThreadName<span class="caret">_</span>
+            </h1>
+            <p class="mb-3 text-sm text-[var(--secondary-text)]">@Model.Thread.ThreadDescription</p>
+            <div class="flex flex-wrap gap-4 text-xs text-[var(--secondary-text)]">
+                <span>By: <span class="text-zinc-300">@(Model.Thread.ApplicationUser?.UserName ?? "Anonymous")</span></span>
+                <span>@Model.Thread.CreatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                @if (Model.Thread.UpdatedAt.HasValue)
+                {
+                    <span>Updated: @Model.Thread.UpdatedAt.Value.ToString("MMM dd, yyyy HH:mm")</span>
+                }
+                <span class="text-[var(--accent)]">
+                    @Model.Thread.Posts.Count @(Model.Thread.Posts.Count == 1 ? "post" : "posts")
+                </span>
+            </div>
+        </header>
+
+        @* Board Navigation *@
+        @await Html.PartialAsync("_BoardNavigation", Model.AllBoards)
+
+        @* Admin Thread Controls *@
+        @if (User.IsInRole("Admin") || User.IsInRole("Moderator"))
+        {
+            <div class="mb-6 flex gap-3">
+                <a asp-area="Admin"
+                   asp-controller="AdminThreads"
+                   asp-action="Edit"
+                   asp-route-id="@Model.Thread.ThreadId"
+                   asp-route-slug="@Model.Thread.Slug"
+                   class="inline-block border border-yellow-600 bg-yellow-600/10 px-4 py-2 font-mono text-sm text-yellow-500 transition-colors hover:bg-yellow-600/20">
+                    [Edit Thread]
+                </a>
+                <a asp-area="Admin"
+                   asp-controller="AdminThreads"
+                   asp-action="Delete"
+                   asp-route-id="@Model.Thread.ThreadId"
+                   asp-route-slug="@Model.Thread.Slug"
+                   class="inline-block border border-red-600 bg-red-600/10 px-4 py-2 font-mono text-sm text-red-500 transition-colors hover:bg-red-600/20">
+                    [Delete Thread]
+                </a>
+            </div>
+        }
+
+        @* Posts *@
+        <section class="mb-8">
+            <div class="mb-4 flex items-center justify-between">
+                <h2 class="font-mono text-lg text-[var(--accent)]">> Posts</h2>
+                <a asp-controller="Posts"
+                   asp-action="Create"
+                   asp-route-threadId="@Model.Thread.ThreadId"
+                   class="inline-block border border-[var(--accent)] bg-[var(--accent)]/10 px-4 py-2 font-mono text-sm text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-black">
+                    [+] New Post
+                </a>
+            </div>
+
+            @if (Model.Thread.Posts != null && Model.Thread.Posts.Any())
+            {
+                <div class="space-y-2">
+                    @foreach (var post in Model.Thread.Posts)
+                    {
+                        postNumber++;
+                        <article id="post-@post.PostId" class="border border-zinc-800 bg-zinc-900">
+
+                            @* Post Header - distinct author bar *@
+                            <div class="flex items-center justify-between bg-zinc-950 border-b border-zinc-800 px-4 py-2">
+                                <div class="flex items-center gap-3">
+                                    @* Post number *@
+                                    <span class="font-mono text-xs text-zinc-600 select-none">#@postNumber</span>
+                                    @* Author *@
+                                    <span class="font-mono text-sm font-semibold text-[var(--accent)]">
+                                        @(post.ApplicationUser?.UserName ?? "Anonymous")
+                                    </span>
+                                    @* Timestamps *@
+                                    <span class="text-xs text-zinc-600">@post.CreatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                                    @if (post.UpdatedAt.HasValue)
+                                    {
+                                        <span class="text-xs italic text-zinc-600">(edited)</span>
+                                    }
+                                </div>
+                                @* Anchor link *@
+                                <a href="#post-@post.PostId" class="font-mono text-xs text-zinc-600 hover:text-[var(--accent)] transition-colors">
+                                    §@postNumber
+                                </a>
+                            </div>
+
+                            @* Post Body *@
+                            <div class="p-5">
+                                <h3 class="mb-3 font-mono text-base font-bold text-white border-b border-zinc-800 pb-2">
+                                    @post.PostTitle
+                                </h3>
+                                <p class="whitespace-pre-wrap text-sm leading-relaxed text-[var(--secondary-text)]">@post.PostContent</p>
+
+                                @* Attached File *@
+                                @if (post.File != null)
+                                {
+                                    <div class="mt-4 border border-zinc-700 bg-zinc-800" id="file-container-@post.PostId">
+                                        <div class="flex items-center justify-between px-3 py-2">
+                                            <p class="font-mono text-xs text-[var(--secondary-text)]">
+                                                📎 @post.File.FileName
+                                                <span class="ml-2 text-zinc-600">(@(post.File.FileSize / 1024) KB)</span>
+                                            </p>
+                                            <div class="flex gap-3">
+                                                <button onclick="toggleFile(@post.PostId)"
+                                                        id="toggle-btn-@post.PostId"
+                                                        class="font-mono text-xs text-[var(--accent)] hover:underline">
+                                                    [Expand]
+                                                </button>
+                                                <a asp-controller="Posts"
+                                                   asp-action="GetFile"
+                                                   asp-route-postId="@post.PostId"
+                                                   class="font-mono text-xs text-zinc-500 hover:text-[var(--accent)] hover:underline">
+                                                    [Download]
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div id="file-content-@post.PostId" class="hidden border-t border-zinc-700">
+                                            <pre class="max-h-96 overflow-auto p-4 font-mono text-xs text-[var(--secondary-text)] whitespace-pre-wrap break-words"><code id="file-text-@post.PostId">Loading...</code></pre>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            @* Admin Controls *@
+                            @if (User.IsInRole("Admin") || User.IsInRole("Moderator"))
+                            {
+                                <div class="border-t border-zinc-800 bg-zinc-950 px-4 py-2">
+                                    <div class="flex gap-3 text-xs">
+                                        <a asp-area="Admin"
+                                           asp-controller="AdminPosts"
+                                           asp-action="Edit"
+                                           asp-route-id="@post.PostId"
+                                           class="font-mono text-yellow-500 transition-colors hover:text-yellow-400">
+                                            [Edit]
+                                        </a>
+                                        <a asp-area="Admin"
+                                           asp-controller="AdminPosts"
+                                           asp-action="Delete"
+                                           asp-route-id="@post.PostId"
+                                           class="font-mono text-red-500 transition-colors hover:text-red-400">
+                                            [Delete]
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </article>
+                    }
+                </div>
+
+                @* Reply box at the bottom *@
+                <div class="mt-4 border border-zinc-800 border-l-4 border-l-[var(--accent)] bg-zinc-900/50 p-4 flex items-center justify-between">
+                    <span class="font-mono text-sm text-[var(--secondary-text)]">
+                        @Model.Thread.Posts.Count @(Model.Thread.Posts.Count == 1 ? "post" : "posts") in this thread
+                    </span>
+                    <a asp-controller="Posts"
+                       asp-action="Create"
+                       asp-route-threadId="@Model.Thread.ThreadId"
+                       class="inline-block border border-[var(--accent)] bg-[var(--accent)]/10 px-4 py-2 font-mono text-sm text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-black">
+                        [+] Reply
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="border border-zinc-800 bg-zinc-900 p-12 text-center">
+                    <p class="mb-4 font-mono text-sm text-[var(--secondary-text)]">
+                        No posts yet. Start the conversation!
+                    </p>
+                    <a asp-controller="Posts"
+                       asp-action="Create"
+                       asp-route-threadId="@Model.Thread.ThreadId"
+                       class="inline-block border border-[var(--accent)] bg-[var(--accent)]/10 px-6 py-3 font-mono text-sm text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-black">
+                        [+] Write First Post
+                    </a>
+                </div>
+            }
+        </section>
+
+        @* Footer *@
+        <footer class="mt-12 border-t border-zinc-800 pt-6 text-center font-mono text-xs text-[var(--secondary-text)]">
+            <p>/@Model.Thread.Board?.Slug/ — @Model.Thread.ThreadName</p>
+            <p class="mt-1">All times are UTC</p>
+        </footer>
+
+    </div>
+</div>
+
+<style>
+    .whitespace-pre-wrap {
+        white-space: pre-wrap;
+    }
+</style>
+
+<script>
+    const fileCache = {};
+
+    async function toggleFile(postId) {
+        const content = document.getElementById(`file-content-${postId}`);
+        const btn = document.getElementById(`toggle-btn-${postId}`);
+        const codeEl = document.getElementById(`file-text-${postId}`);
+        const isHidden = content.classList.contains('hidden');
+
+        if (isHidden) {
+            content.classList.remove('hidden');
+            btn.textContent = '[Collapse]';
+
+            if (!fileCache[postId]) {
+                try {
+                    const response = await fetch(`/Posts/GetFile?postId=${postId}`);
+                    if (!response.ok) throw new Error('Failed to load file');
+                    const text = await response.text();
+                    fileCache[postId] = text;
+                } catch (err) {
+                    codeEl.textContent = 'Error loading file.';
+                    return;
+                }
+            }
+
+            codeEl.textContent = fileCache[postId];
+        } else {
+            content.classList.add('hidden');
+            btn.textContent = '[Expand]';
+        }
+    }
+</script>
